@@ -1,0 +1,15 @@
+# Raw and intermediate datasets
+data/raw/**
+data/interim/**
+data/processed/**
+
+# Keep directory documentation
+!data/raw/README.md
+!data/interim/README.md
+!data/processed/README.md
+!data/external/README.md
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
