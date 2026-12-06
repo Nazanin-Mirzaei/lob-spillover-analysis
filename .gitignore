@@ -1,13 +1,38 @@
-# Raw and intermediate datasets
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Raw and intermediate data
 data/raw/**
 data/interim/**
 data/processed/**
 
-# Keep directory documentation
+# Keep directory placeholders and documentation
 !data/raw/README.md
 !data/interim/README.md
 !data/processed/README.md
 !data/external/README.md
+
+# Generated outputs
+results/*
+!results/.gitkeep
 
 # Temporary files
 *.tmp
