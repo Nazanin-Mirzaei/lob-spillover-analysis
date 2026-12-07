@@ -159,3 +159,59 @@ def test_load_lobster_data_detects_row_mismatch(tmp_path):
             end_time=end_time,
             levels=(1,),
         )
+
+
+def test_load_lobster_data_rejects_missing_ticker_directory(tmp_path):
+    with pytest.raises(FileNotFoundError, match="Ticker directory not found"):
+        load_lobster_data(
+            data_root=tmp_path,
+            ticker="MSFT",
+            date="2012-06-21",
+            start_time=34200000,
+            end_time=57600000,
+            levels=(1,),
+        )
+
+
+def test_load_lobster_data_rejects_invalid_levels(tmp_path):
+    ticker_dir = tmp_path / "MSFT"
+    ticker_dir.mkdir()
+
+    with pytest.raises(ValueError, match="positive integers"):
+        load_lobster_data(
+            data_root=tmp_path,
+            ticker="MSFT",
+            date="2012-06-21",
+            start_time=34200000,
+            end_time=57600000,
+            levels=(0,),
+        )
+
+
+def test_prepare_orderbook_rejects_invalid_price_scale():
+    orderbook = pd.DataFrame({
+        "time": [34200.0],
+        "ask_price_1": [305000],
+        "ask_size_1": [100],
+        "bid_price_1": [304900],
+        "bid_size_1": [200],
+    })
+
+    with pytest.raises(ValueError, match="price_scale must be positive"):
+        prepare_orderbook(
+            orderbook,
+            levels=1,
+            price_scale=0,
+        )
+
+
+def test_prepare_orderbook_detects_missing_columns():
+    orderbook = pd.DataFrame({
+        "time": [34200.0],
+        "ask_price_1": [305000],
+        "ask_size_1": [100],
+    })
+
+    with pytest.raises(ValueError, match="Missing order book columns"):
+        prepare_orderbook(orderbook, levels=1)
+
